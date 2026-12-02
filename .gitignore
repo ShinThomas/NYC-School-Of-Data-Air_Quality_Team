@@ -19,3 +19,7 @@ __pycache__/
 
 # macOS system files
 .DS_Store
+# Operating system files
+.DS_Store
+Thumbs.db
+playwrighteas/
