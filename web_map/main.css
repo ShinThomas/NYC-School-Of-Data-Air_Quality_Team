@@ -1,0 +1,172 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Tomorrow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+
+:root {
+  --primary-dark: #2c5530;
+  --primary-light: #f3ffb6;
+  --mid: #739e82;
+  --accent: #d38b5d;
+  --font-headings: "Tomorrow", sans-serif;
+  --font-text: "IBM Plex Sans Condensed", sans-serif;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template:
+    "map infobar"
+    /75% 25%;
+  height: 800px;
+}
+
+button {
+  background-color: var(--primary-dark);
+  color: var(--primary-light);
+  font-family: var(--font-text);
+  border-radius: 10px;
+  border: 2px solid var(--primary-dark);
+  height: 25px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  justify-content: center;
+}
+
+button:hover {
+  color: var(--primary-dark);
+  background-color: var(--primary-light);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  border: 3px double var(--mid);
+  padding: 5px;
+  border-radius: 10px;
+}
+
+#map {
+  height: 100%;
+  grid-area: map;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 20px;
+}
+
+#infobar p {
+  font-size: 16px;
+}
+
+a:hover {
+  color: --var(--primary-dark);
+  border-bottom: 2px dotted var(--mid);
+}
+
+#infobar {
+  grid-area: infobar;
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 7%;
+  padding-top: 10px;
+  font-family: var(--font-text);
+  border-left: 3px solid var(--primary-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#infobar h1,
+h2,
+h3, h4 {
+  font-family: var(--font-headings);
+  font-weight: 400;
+  margin: 4px;
+}
+
+#infobar ul {
+    list-style-type: none;
+    padding: 0px;
+    margin-top: 2px;
+}
+
+#infobar input {
+    margin-right: 10px;
+}
+
+#infobar #Reset {
+    background-color: var(--accent);
+}
+
+#infobar #Reset:hover {
+    background-color: var(--primary-light);
+}
+
+.maplibre-gl-popup {
+  padding: 2px;
+}
+
+.maplibregl-popup-content {
+  color: var(--primary-dark);
+  padding: 1%;
+  padding-left: 5%;
+  padding-right: 5%;
+  font-family: var(--font-headings);
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+}
+
+.status {
+  border-radius: 15px;
+  width: 50%;
+}
+
+.popup #Active {
+  color: var(--accent);
+  background-color: var(--primary-light);
+}
+
+.popup #On-Hold {
+  color: red;
+}
+
+.popup #Complete {
+    background-color: var(--mid);
+    color: var(--primary-dark);
+}
+
+.maplibregl-popup-content p {
+  font-family: var(--font-text);
+}
+
+td {
+  padding: 10px;
+  border: 2px solid var(--primary-dark);
+}
+
+#description-heading {
+  display: none;
+}
+
+
+#description {
+  display: none;
+}
+
+#curr-year {
+  text-align: center;
+}

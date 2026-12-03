@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.16.0/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <div id="map"></div>
+    <div id="infobar">
+      <div id="info">
+      <h1>CEQR Projects & Air Quality</h1>
+      <p>
+        Click on a dot to view information about the project!
+      </p>
+      <p id="description-heading"></p>
+      <p id="description"></p>
+      </div>
+      <nav id="filters">
+        <!--h4>Project Status</h4>
+        <button id="Complete">Complete</button>
+        <button id="On-Hold">On-Hold</button>
+        <button id="Active" >Active</button>
+        <button id="Reset">Reset Filters</button-->
+        <h4>Milestone Year</h4>
+          <input type="range" min="1980" max="2026" value="2026" class="slider" id="year">
+          <span id="curr-year">2026</span>
+        <h4>Toggle Layers</h4>
+        <ul>
+          <li><input type="checkbox" id="trees" name="trees" value="Trees">Trees</input><span style="color: #2c5530"> &#9679;</span></li>
+          <li><input type="checkbox" id="ceqr_shapes" name="ceqr_shapes" value="Tax Lots">Tax Lots</input><span style="color: #d38b5d"> &#9632;</span></li>
+          <li><input type="checkbox" id="traffic" name="traffic" value="Traffic">Traffic</input><span style="color: blue"> |</span><span style="color: red"> |</span></li>
+          <li><input type="checkbox" id="cats" name="cats" value="cats">Boiler Permits</input><span style="color: purple"> &#9679;</span></li>
+        </ul>
+      </nav>
+    </div>
+  <script type="module" src="map.js">
+  </script>
+</body>
+
+</html>
