@@ -351,8 +351,48 @@ function ceqrClick(e) {
     `;
 
   data.style.display = "block";
-  data_details.innerHTML = `<p>this is where the data would go? in a table</p>`
+  data_details.innerHTML = `
+    <div id="pm25"></div>
+    <p>this is where the data would go? in a table</p>
+  `;
 
+  const panel = document.getElementById("pm25");
+  const ceqr = properties.CEQR;
+
+  fetch("data_cleaning/pm25_concentrations.json")
+    .then(response => response.ok ? response.json() : [])
+    .then(projects => {
+      const project = projects.find(item => item[ceqr])?.[ceqr] ?? {};
+      const readings = Object.values(project).filter(row => row.with_action != null);
+      const locationsWith24Hour = new Set(
+        readings.filter(row => !row.is_annual && row.n_hours === 24).map(row => row.location_name),
+      );
+      const locations = new Map();
+      const scenarios = [["existing", "Existing"], ["no_action", "No Action"], ["with_action", "With Action"]];
+
+      for (const row of readings) {
+        if (row.is_annual && locationsWith24Hour.has(row.location_name)) continue;
+
+        const period = row.averaging_period ?? (row.is_annual ? "Annual" : `${row.n_hours}-hour`);
+        const year = row.analysis_year ? `${row.analysis_year} · ` : "";
+        const increment = row.is_increment ? " (increment)" : "";
+        const values = scenarios.filter(([key]) => row[key] != null)
+          .map(([key, label]) => `${label}${increment}: ${row[key]} µg/m³`);
+
+        if (!locations.has(row.location_name)) locations.set(row.location_name, []);
+        locations.get(row.location_name).push(`${year}${period}`, ...values);
+      }
+
+      for (const [location, lines] of locations) {
+        const p = document.createElement("p");
+        const heading = document.createElement("strong");
+        heading.textContent = `Location: ${location}`;
+        p.append(heading, " · PM2.5");
+        for (const line of lines) p.append(document.createElement("br"), line);
+        panel.append(p);
+      }
+    })
+    .catch(console.error);
 
   document.getElementById("description-heading").addEventListener("click", () => showDesc());
 }
