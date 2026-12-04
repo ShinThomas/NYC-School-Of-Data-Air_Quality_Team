@@ -6,6 +6,9 @@ print(tree_census.columns)
 
 tree_census = tree_census[['latitude', "longitude"]]
 
+print(tree_census.shape)
+
+
 import geopandas as gpd
 from shapely.geometry import Point
 from shapely import wkt
