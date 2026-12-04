@@ -1,5 +1,10 @@
 import * as maplibregl from "https://unpkg.com/maplibre-gl@^6.16.0/dist/maplibre-gl.mjs";
 
+const protocol = new pmtiles.Protocol();
+
+maplibregl.addProtocol('pmtiles', protocol.tile);
+
+
 // Filters
 function filterByCategory(category) {
   map.setFilter("ceqr", ["==", ["get", "project_status"], category]);
@@ -19,61 +24,15 @@ function toggleLayer(layer) {
   );
 }
 
-function toggleTaxLots() {
-
-  console.log('hello');
-   const checkbox = document.getElementById("ceqr_shapes");
-
-  const v = map.getLayoutProperty("ceqr_shapes-1", "visibility");
-  checkbox.checked = v == "visible" ? false : true;
-
-  map.setLayoutProperty(
-    "ceqr_shapes-1",
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-
-  map.setLayoutProperty(
-    "ceqr_shapes-2",
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-
-  map.setLayoutProperty(
-    "ceqr_shapes-3",
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-}
-
 function filterByYear(year) {
-  console.log(year);
-  map.setFilter("ceqr-1", [
-    "==",
+  map.setFilter("ceqr", [
+    ">=",
     ["get", "year"],
     Number(year)
   ]);
 
-  map.setFilter("ceqr-2", [
-    "==",
-    ["get", "year"],
-    Number(year)
-  ]);
-
-  map.setFilter("ceqr_shapes-1", [
-    "==",
-    ["get", "year"],
-    Number(year)
-  ]);
-
-  map.setFilter("ceqr_shapes-2", [
-    "==",
-    ["get", "year"],
-    Number(year)
-  ]);
-
-  map.setFilter("ceqr_shapes-3", [
-    "==",
+  map.setFilter("ceqr_shapes", [
+    ">=",
     ["get", "year"],
     Number(year)
   ]);
@@ -98,8 +57,8 @@ const tree_toggle = document.getElementById("trees");
 tree_toggle.addEventListener("change", () => toggleLayer("trees"));
 
 const tax_lots = document.getElementById("ceqr_shapes");
-tax_lots.addEventListener("change", function() {
-  toggleTaxLots();
+tax_lots.addEventListener("change", () => {
+  toggleLayer("ceqr_shapes");
 });
 const cats = document.getElementById("cats");
 cats.addEventListener("change", () => toggleLayer("cats"));
@@ -126,6 +85,8 @@ const map = new maplibregl.Map({
   style: "https://maps.gishub.org/styles/openstreetmap.json", // style URL
   center: map_center, // starting position [lng, lat]
   zoom: zoom, // starting zoom
+  maxZoom: 16,
+  minZoom: 10
 });
 
 map.on("load", async () => {
@@ -139,48 +100,17 @@ map.on("load", async () => {
     data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_2.geojson",
   });
 
-  map.addSource("ceqr_shapes-1", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes_1.geojson",
-  });
-
-  map.addSource("ceqr_shapes-2", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes_2.geojson",
-  });
-
-  map.addSource("ceqr_shapes-3", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes_3.geojson",
+  map.addSource("ceqr_shapes", {
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes.pmtiles"
   });
 
   // Plot the taxlots
   map.addLayer({
-    id: "ceqr_shapes-1",
+    id: "ceqr_shapes",
     type: "fill",
-    source: "ceqr_shapes-1",
-    layout: { visibility: "none" },
-    paint: {
-      "fill-color": "#d38b5d",
-      "fill-opacity": 0.7,
-    },
-  });
-
-  map.addLayer({
-    id: "ceqr_shapes-2",
-    type: "fill",
-    source: "ceqr_shapes-2",
-    layout: { visibility: "none" },
-    paint: {
-      "fill-color": "#d38b5d",
-      "fill-opacity": 0.7,
-    },
-  });
-
-  map.addLayer({
-    id: "ceqr_shapes-3",
-    type: "fill",
-    source: "ceqr_shapes-3",
+    source: "ceqr_shapes",
+    "source-layer": "polygons",
     layout: { visibility: "none" },
     paint: {
       "fill-color": "#d38b5d",
@@ -189,41 +119,40 @@ map.on("load", async () => {
   });
 
   map.addSource("trees", {
-    type: "geojson",
-    data: "data_cleaning/tree_census.geojson",
-    cluster: true,
-    clusterMaxZoom: 15, // Max zoom to cluster points on
-    clusterRadius: 4,
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/trees.pmtiles",
+
   });
 
   map.addLayer({
     id: "trees",
     type: "circle",
     source: "trees",
+    'source-layer': 'trees',
     layout: { visibility: "none" },
     paint: {
       "circle-color": "#2c5530",
       "circle-opacity": 0.5,
-      "circle-radius": ["step", ["get", "point_count"], 4, 5, 7, 10, 10],
     },
   });
 
   map.addSource("cats", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/cats.geojson",
-    cluster: true,
-    clusterMaxZoom: 15, // Max zoom to cluster points on
-    clusterRadius: 4,
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/cats.pmtiles",
+   // cluster: true,
+   // clusterMaxZoom: 15, // Max zoom to cluster points on
+   // clusterRadius: 4,
   });
 
   map.addLayer({
     id: "cats",
     type: "circle",
     source: "cats",
+    "source-layer": "cats",
     layout: { visibility: "none" },
     paint: {
       "circle-color": "purple",
-      "circle-radius": ["step", ["get", "point_count"], 4, 5, 7, 10, 10],
+      "circle-radius": 3// ["step", ["get", "point_count"], 4, 5, 7, 10, 10],
     },
   });
 
@@ -252,7 +181,7 @@ map.on("load", async () => {
   });
 
   // Plot each project as 1 circle
-  map.addLayer({
+  /*map.addLayer({
     id: "ceqr-1",
     type: "circle",
     source: "ceqr-1",
@@ -274,9 +203,29 @@ map.on("load", async () => {
       "circle-stroke-width": 2,
       "circle-stroke-color": "#F3FFB6",
     },
+  });*/
+
+  map.addSource("ceqr", {
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr.pmtiles"
+  })
+
+
+  map.addLayer({
+    id: "ceqr",
+    type: "circle",
+    source: "ceqr",
+    "source-layer": "ceqr",
+    paint: {
+      "circle-radius": 5,
+      "circle-color": "#739E82",
+      "circle-stroke-width": 2,
+      "circle-stroke-color": "#F3FFB6",
+    },
   });
 
-  filterByYear(2026);
+
+  filterByYear(2024);
 
   map.addControl(
     new maplibregl.NavigationControl({
@@ -292,6 +241,8 @@ function ceqrClick(e) {
 
   const coordinates = feature.geometry.coordinates;
   const properties = feature.properties;
+
+  const ceqr = properties.CEQR;
 
   var current_zoom = map.getZoom();
   console.log(current_zoom);
@@ -315,8 +266,7 @@ function ceqrClick(e) {
   }
 
   // On click: toggle visibility of taxlot
-  toggleTaxLots();
-  //toggleLayer("trees");
+  toggleLayer("ceqr_shapes");
 
   const HTML = `
     <div class="popup">
@@ -341,14 +291,24 @@ function ceqrClick(e) {
     }
   }
 
-  document.getElementById("info").innerHTML = `
+  if (properties.URL != undefined) {
+    document.getElementById("info").innerHTML = `
     <h1>${properties.project_name}</h1>
-    <p><a href=${properties.URL}>Link</a></p>
+    <p><a href=${properties.URL} id="link">Link</a></p>
     <p><b>Milestone Name: </b>${properties.milestone_name}</p>
     <p><b>Date: </b>${properties.date}</p>
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
     <p id="description" style="display: none">${properties.project_description}</p>
     `;
+  } else {
+    document.getElementById("info").innerHTML = `
+    <h1>${properties.project_name}</h1>
+    <p><b>Milestone Name: </b>${properties.milestone_name}</p>
+    <p><b>Date: </b>${properties.date}</p>
+    <p id="description-heading" style="display:block"><b>Show Description</b></p>
+    <p id="description" style="display: none">${properties.project_description}</p>
+    `;
+  };
 
   data.style.display = "block";
   data_details.innerHTML = `<p>this is where the data would go? in a table</p>`
@@ -357,36 +317,30 @@ function ceqrClick(e) {
   document.getElementById("description-heading").addEventListener("click", () => showDesc());
 }
 
-map.on("click", "ceqr-1", (e) => {
+map.on("click", "ceqr", (e) => {
   ceqrClick(e);
-});
+})
 
-map.on("click", "ceqr-2", (e) => {
-  ceqrClick(e);
-});
+//var prev_zoom = map.getZoom();
 
-var prev_zoom = map.getZoom();
-
-map.on("zoom", () => {
+/*map.on("zoom", () => {
   var current_zoom = map.getZoom();
 
   if ((current_zoom < 11) && (current_zoom < prev_zoom)) {
-    map.setLayoutProperty("trees", "visibility", "none");
-    document.getElementById("trees").checked = false;
 
-    map.setLayoutProperty("cats", "visibility", "none");
-    document.getElementById("cats").checked = false;
-
-    map.setLayoutProperty("traffic", "visibility", "none");
-    document.getElementById("traffic").checked = false;
-
-    map.setLayoutProperty("ceqr_shapes-1", "visibility", "none");
-    map.setLayoutProperty("ceqr_shapes-2", "visibility", "none");
-    map.setLayoutProperty("ceqr_shapes-3", "visibility", "none");
-
+    console.log("hello");
     document.getElementById("ceqr_shapes").checked = false;
+
+    document.getElementById("info").innerHTML = `<h1>CEQR Projects & Air Quality</h1>
+      <p>
+        Click on a dot to view information about the project!
+      </p>
+      <p id="description-heading"></p>
+      <p id="description"></p>`;
+
+    document.getElementById("data").style.display = "none";
   }
-})
+})*/
 
 // TODO:
 // On double click, zoom back out and toggle shapes off
