@@ -380,10 +380,6 @@ map.on("zoom", () => {
     map.setLayoutProperty("traffic", "visibility", "none");
     document.getElementById("traffic").checked = false;
 
-    map.setLayoutProperty("ceqr_shapes-1", "visibility", "none");
-    map.setLayoutProperty("ceqr_shapes-2", "visibility", "none");
-    map.setLayoutProperty("ceqr_shapes-3", "visibility", "none");
-
     document.getElementById("ceqr_shapes").checked = false;
   }
 })
