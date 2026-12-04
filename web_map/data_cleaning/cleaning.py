@@ -178,3 +178,5 @@ traffic_str = traffic_gdf.to_json()
 
 with open("traffic.geojson", "w") as f:
     f.write(traffic_str)
+
+cleaned_merge.to_csv("merged_CEQR.csv")

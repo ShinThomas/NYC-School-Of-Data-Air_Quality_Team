@@ -62,6 +62,12 @@ traffic.addEventListener("change", () => toggleLayer("traffic"));
 var year = document.getElementById("year");
 year.addEventListener("change", () => filterByYear(document.getElementById("year").value));
 
+const x = document.getElementById("x");
+const data = document.getElementById("data");
+x.addEventListener("click", function() {
+  data.style.display = "none";
+})
+
 const zoom = 10;
 const map_center = [-73.9, 40.65];
 
@@ -104,7 +110,7 @@ map.on("load", async () => {
     source: "ceqr_shapes",
     layout: { visibility: "none" },
     paint: {
-      "fill-color": "#739e82",
+      "fill-color": "#d38b5d",
       "fill-opacity": 0.7,
     },
   });
@@ -246,6 +252,10 @@ map.on("click", "ceqr", (e) => {
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
     <p id="description" style="display: none">${properties.project_description}</p>
     `;
+
+  data.style.display = "block";
+  data.innerHTML = `<p>this is where the data would go? in a table</p>`
+
 
   document.getElementById("description-heading").addEventListener("click", () => showDesc());
 });

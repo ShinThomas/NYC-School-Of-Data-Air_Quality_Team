@@ -18,6 +18,7 @@ body {
     "map infobar"
     /75% 25%;
   height: 800px;
+  font-family: var(--font-text);
 }
 
 button {
@@ -62,8 +63,9 @@ a {
   font-size: 20px;
 }
 
-#infobar p {
+p {
   font-size: 16px;
+  font-family: var(--font-text);
 }
 
 a:hover {
@@ -84,8 +86,7 @@ a:hover {
   align-items: center;
 }
 
-#infobar h1,
-h2,
+h1, h2,
 h3, h4 {
   font-family: var(--font-headings);
   font-weight: 400;
@@ -169,4 +170,27 @@ td {
 
 #curr-year {
   text-align: center;
+  
+}
+
+#x {
+  margin-left: 5px;
+  border-radius: 15px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#x:hover {
+  background-color: var(--mid);
+}
+
+#data {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--primary-light);
+  padding: 5px;
+  color: var(--primary-dark);
+  border: double 3px var(--primary-dark);
+  border-radius: 10px;;
 }
