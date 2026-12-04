@@ -315,7 +315,11 @@ function ceqrClick(e) {
   }
 
   // On click: toggle visibility of taxlot
-  toggleTaxLots();
+  map.setLayoutProperty("ceqr_shapes-1", "visibility", "visible");
+    map.setLayoutProperty("ceqr_shapes-2", "visibility", "visible");
+    map.setLayoutProperty("ceqr_shapes-3", "visibility", "visible");
+
+    document.getElementById("ceqr_shapes").checked = true;
   //toggleLayer("trees");
 
   const HTML = `
@@ -341,14 +345,24 @@ function ceqrClick(e) {
     }
   }
 
-  document.getElementById("info").innerHTML = `
+  if (properties.URL != undefined) {
+    document.getElementById("info").innerHTML = `
     <h1>${properties.project_name}</h1>
-    <p><a href=${properties.URL}>Link</a></p>
+    <p><a href=${properties.URL} id="link">Link</a></p>
     <p><b>Milestone Name: </b>${properties.milestone_name}</p>
     <p><b>Date: </b>${properties.date}</p>
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
     <p id="description" style="display: none">${properties.project_description}</p>
     `;
+  } else {
+    document.getElementById("info").innerHTML = `
+    <h1>${properties.project_name}</h1>
+    <p><b>Milestone Name: </b>${properties.milestone_name}</p>
+    <p><b>Date: </b>${properties.date}</p>
+    <p id="description-heading" style="display:block"><b>Show Description</b></p>
+    <p id="description" style="display: none">${properties.project_description}</p>
+    `;
+  };
 
   data.style.display = "block";
   data_details.innerHTML = `<p>this is where the data would go? in a table</p>`
@@ -385,6 +399,15 @@ map.on("zoom", () => {
     map.setLayoutProperty("ceqr_shapes-3", "visibility", "none");
 
     document.getElementById("ceqr_shapes").checked = false;
+
+    document.getElementById("info").innerHTML = `<h1>CEQR Projects & Air Quality</h1>
+      <p>
+        Click on a dot to view information about the project!
+      </p>
+      <p id="description-heading"></p>
+      <p id="description"></p>`;
+
+    document.getElementById("data").style.display = "none";
   }
 })
 
