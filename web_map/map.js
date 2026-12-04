@@ -1,4 +1,9 @@
+
 import * as maplibregl from "https://unpkg.com/maplibre-gl@^6.16.0/dist/maplibre-gl.mjs";
+
+const trappa_thing = await fetch(
+  "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/traffic_no_pdf.json"
+).then(response => response.json());
 
 // Filters
 function filterByCategory(category) {
@@ -20,9 +25,8 @@ function toggleLayer(layer) {
 }
 
 function toggleTaxLots() {
-
   console.log('hello');
-   const checkbox = document.getElementById("ceqr_shapes");
+  const checkbox = document.getElementById("ceqr_shapes");
 
   const v = map.getLayoutProperty("ceqr_shapes-1", "visibility");
   checkbox.checked = v == "visible" ? false : true;
@@ -227,7 +231,7 @@ map.on("load", async () => {
     },
   });
 
-   map.addSource("traffic", {
+  map.addSource("traffic", {
     type: "geojson",
     data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/traffic.geojson",
   });
@@ -241,13 +245,13 @@ map.on("load", async () => {
       "line-width": 3,
       "line-color": [
         "interpolate",
-      ["linear"],
-      ["get", "Vol"],
-      50, "#1e00ff",
-      100, "#7300ff",
-      600, "#ee00ff",
-      1000, "#d7191c"
-    ]
+        ["linear"],
+        ["get", "Vol"],
+        50, "#1e00ff",
+        100, "#7300ff",
+        600, "#ee00ff",
+        1000, "#d7191c"
+      ]
     },
   });
 
@@ -327,11 +331,10 @@ function ceqrClick(e) {
   // Display information
   new maplibregl.Popup().setLngLat(coordinates).setHTML(HTML).addTo(map);
 
-
   function showDesc() {
     const heading = document.getElementById("description-heading");
     const description = document.getElementById("description");
-    
+
     if (description.style.display == "none") {
       description.style.display = "block"
       heading.innerHTML = `<b>Hide Description</b>`
@@ -351,8 +354,40 @@ function ceqrClick(e) {
     `;
 
   data.style.display = "block";
-  data_details.innerHTML = `<p>this is where the data would go? in a table</p>`
+  data_details.innerHTML = `<p>this is where the data would go? in a table</p>`;
 
+  // Show TRAPPA instructions only when the selected project has matching data.
+  // Match its CEQR file ID first; use its project name if no file ID is available.
+  const projectFile = String(
+    properties.file || properties.filename || properties.file_name || properties.URL || ""
+  ).match(/\d{2}[A-Z]{3}\d{3}[A-Z]/i)?.[0]?.toUpperCase();
+
+  const trappaRecord = trappa_thing.find(row => row.file === projectFile) ||
+    trappa_thing.find(row =>
+      String(row["\uFEFFproject_name"] || row.project_name || "").trim().toLowerCase() ===
+      String(properties.project_name || "").trim().toLowerCase()
+    );
+
+  const trappaBox = document.getElementById("trappa-instructions");
+  trappaBox.hidden = !trappaRecord;
+
+  if (trappaRecord) {
+    document.getElementById("trappa-project-name").textContent = properties.project_name;
+    document.getElementById("trappa-tract").textContent =
+      trappaRecord.tract_2020 || "not provided (look it up online)";
+
+    const pollutants = {
+      "trappa-nh3": "NH3_annual_emissions_change_tons_per_year",
+      "trappa-nox": "NOx_annual_emissions_change_tons_per_year",
+      "trappa-pm25": "PM2.5_annual_emissions_change_tons_per_year",
+      "trappa-so2": "SO2_annual_emissions_change_tons_per_year",
+      "trappa-voc": "VOC_annual_emissions_change_tons_per_year"
+    };
+
+    for (const [elementId, fieldName] of Object.entries(pollutants)) {
+      document.getElementById(elementId).textContent = trappaRecord[fieldName] ?? "N/A";
+    }
+  }
 
   document.getElementById("description-heading").addEventListener("click", () => showDesc());
 }
@@ -390,14 +425,14 @@ map.on("zoom", () => {
 
 // TODO:
 // On double click, zoom back out and toggle shapes off
-/*On zoom, display: 
+/*On zoom, display:
 Trees
 Law 84 (color coded??????)
-CATS ---- MERGE WITH PLUTO and put on map as cloropleth? 
+CATS ---- MERGE WITH PLUTO and put on map as cloropleth?
 traffic volume
 project status
 model prediction
 EIS/EAS data
 Local sensor
-TRAPPA data*
+TRAPPA data* lindan will handle this one
 */
