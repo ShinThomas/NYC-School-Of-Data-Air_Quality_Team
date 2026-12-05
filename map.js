@@ -236,7 +236,6 @@ map.on("load", async () => {
   );
 });
 
-
 function ceqrClick(e) {
   const feature = e.features[0];
 
@@ -265,8 +264,7 @@ function ceqrClick(e) {
   }
 
   // On click: toggle visibility of taxlot
-  toggleTaxLots();
-  //toggleLayer("trees");
+  toggleLayer("ceqr_shapes");
 
   const HTML = `
     <div class="popup">
@@ -290,9 +288,18 @@ function ceqrClick(e) {
     }
   }
 
-  document.getElementById("info").innerHTML = `
+  if (properties.URL != undefined) {
+    document.getElementById("info").innerHTML = `
     <h1>${properties.project_name}</h1>
-    <p><a href=${properties.URL}>Link</a></p>
+    <p><a href=${properties.URL} id="link">Link</a></p>
+    <p><b>Milestone Name: </b>${properties.milestone_name}</p>
+    <p><b>Date: </b>${properties.date}</p>
+    <p id="description-heading" style="display:block"><b>Show Description</b></p>
+    <p id="description" style="display: none">${properties.project_description}</p>
+    `;
+  } else {
+    document.getElementById("info").innerHTML = `
+    <h1>${properties.project_name}</h1>
     <p><b>Milestone Name: </b>${properties.milestone_name}</p>
     <p><b>Date: </b>${properties.date}</p>
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
@@ -334,42 +341,46 @@ function ceqrClick(e) {
       document.getElementById(elementId).textContent = trappaRecord[fieldName] ?? "N/A";
     }
   }
+  };
+
+  data.style.display = "block";
+  data_details.innerHTML = `<p>this is where the data would go? in a table</p>`
+
 
   document.getElementById("description-heading").addEventListener("click", () => showDesc());
 }
 
 map.on("click", "ceqr", (e) => {
   ceqrClick(e);
-});
-var prev_zoom = map.getZoom();
+})
 
-map.on("zoom", () => {
+//var prev_zoom = map.getZoom();
+
+/*map.on("zoom", () => {
   var current_zoom = map.getZoom();
 
   if ((current_zoom < 11) && (current_zoom < prev_zoom)) {
-    map.setLayoutProperty("trees", "visibility", "none");
-    document.getElementById("trees").checked = false;
 
-    map.setLayoutProperty("cats", "visibility", "none");
-    document.getElementById("cats").checked = false;
-
-    map.setLayoutProperty("traffic", "visibility", "none");
-    document.getElementById("traffic").checked = false;
-
-    map.setLayoutProperty("ceqr_shapes-1", "visibility", "none");
-    map.setLayoutProperty("ceqr_shapes-2", "visibility", "none");
-    map.setLayoutProperty("ceqr_shapes-3", "visibility", "none");
-
+    console.log("hello");
     document.getElementById("ceqr_shapes").checked = false;
+
+    document.getElementById("info").innerHTML = `<h1>CEQR Projects & Air Quality</h1>
+      <p>
+        Click on a dot to view information about the project!
+      </p>
+      <p id="description-heading"></p>
+      <p id="description"></p>`;
+
+    document.getElementById("data").style.display = "none";
   }
-})
+})*/
 
 // TODO:
 // On double click, zoom back out and toggle shapes off
-/*On zoom, display:
+/*On zoom, display: 
 Trees
 Law 84 (color coded??????)
-CATS ---- MERGE WITH PLUTO and put on map as cloropleth?
+CATS ---- MERGE WITH PLUTO and put on map as cloropleth? 
 traffic volume
 project status
 model prediction

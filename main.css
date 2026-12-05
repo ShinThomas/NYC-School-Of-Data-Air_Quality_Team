@@ -94,6 +94,38 @@ h3, h4 {
 }
 
 #infobar ul {
+    list-style-type: none;
+    padding: 0px;
+    margin-top: 2px;
+}
+
+#infobar input {
+    margin-right: 10px;
+}
+
+#infobar #Reset {
+    background-color: var(--accent);
+}
+
+#infobar #Reset:hover {
+    background-color: var(--primary-light);
+}
+
+.maplibre-gl-popup {
+  padding: 2px;
+}
+
+.maplibregl-popup-content {
+  color: var(--primary-dark);
+  padding: 1%;
+  padding-left: 5%;
+  padding-right: 5%;
+  font-family: var(--font-headings);
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
   justify-items: center;
   align-items: center;
   text-align: center;
