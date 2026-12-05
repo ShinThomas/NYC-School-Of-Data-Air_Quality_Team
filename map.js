@@ -9,23 +9,8 @@ const trappa_thing = await fetch(
   "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/traffic_no_pdf.json"
 ).then(response => response.json());
 
-const eas_data =  await fetch("https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/pm25_concentrations.json")
-    .then(response => response.ok ? response.json() : []);
 
 // Filters
-// Toggle Layers
-function toggleLayer(layer) {
-  const checkbox = document.getElementById(layer);
-
-  const v = map.getLayoutProperty(layer, "visibility");
-  checkbox.checked = v == "visible" ? false : true;
-
-  map.setLayoutProperty(
-    layer,
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-}
 
 function filterByYear(year) {
   map.setFilter("ceqr", [
@@ -41,6 +26,39 @@ function filterByYear(year) {
   ]);
 
   document.getElementById("curr-year").innerHTML = year;
+};
+
+const trappa = document.getElementById("trappa");
+trappa.addEventListener("click", function() {
+  map.setFilter("ceqr", ["==", ["get", "has_trappa"], true]);
+  map.setFilter("ceqr_shapes", ["==", ["get", "has_trappa"], true]);
+})
+
+const eas = document.getElementById("eas");
+eas.addEventListener("click", function() {
+  map.setFilter("ceqr", ["==", ["get", "has_eas"], true]);
+  map.setFilter("ceqr_shapes", ["==", ["get", "has_eas"], true]);
+})
+
+const reset = document.getElementById("Reset");
+reset.addEventListener("click", function() {
+  map.setFilter("ceqr", null);
+  map.setFilter("ceqr_shapes", null);
+  filterByYear(2024);
+})
+
+// Toggle Layers
+function toggleLayer(layer) {
+  const checkbox = document.getElementById(layer);
+
+  const v = map.getLayoutProperty(layer, "visibility");
+  checkbox.checked = v == "visible" ? false : true;
+
+  map.setLayoutProperty(
+    layer,
+    "visibility",
+    v == "visible" ? "none" : "visible",
+  );
 }
 
 const tree_toggle = document.getElementById("trees");
@@ -181,7 +199,7 @@ map.on("load", async () => {
 
 
   filterByYear(2024);
-  
+
   map.addControl(
     new maplibregl.NavigationControl({
       visualizePitch: true,
@@ -252,7 +270,7 @@ map.on("click", "ceqr", (e) => {
 
   data.style.display = "block";
   data_details.innerHTML = `
-    <h4>${properties.project_name} EAS Data</h4>
+  <h4>${properties.project_name} Data</h4>
     <div id="pm25"></div>
   `;
 
@@ -298,6 +316,9 @@ map.on("click", "ceqr", (e) => {
 
   // Show TRAPPA instructions only when the selected project has matching data.
   // Match its CEQR file ID first; use its project name if no file ID is available.
+
+  const trappaButton = document.getElementById("show-trappa");
+
   const projectFile = String(
     properties.CEQR || properties.project_name || properties.URL || ""
   ).match(/\d{2}[A-Z]{3}\d{3}[A-Z]/i)?.[0]?.toUpperCase();
@@ -309,9 +330,9 @@ map.on("click", "ceqr", (e) => {
     );
 
   const trappaBox = document.getElementById("trappa-instructions");
-  trappaBox.hidden = !trappaRecord;
 
   if (trappaRecord) {
+    trappaButton.style.display = "block";
     document.getElementById("trappa-project-name").textContent = properties.project_name;
     document.getElementById("trappa-tract").textContent =
       trappaRecord.tract_2020 || "not provided (look it up online)";
@@ -328,6 +349,18 @@ map.on("click", "ceqr", (e) => {
       document.getElementById(elementId).textContent = trappaRecord[fieldName] ?? "N/A";
     }
   }
+
+  function showTrappa() {
+    if (trappaRecord && trappaBox.hidden) {
+      trappaBox.hidden = false;
+      trappaButton.innerHTML = `<b>Hide TRAPPA Instructions</b>`
+    } else if (trappaRecord && !trappaBox.hidden) {
+      trappaBox.hidden = true;
+      trappaButton.innerHTML = `<b>Show TRAPPA Instructions</b>`;
+    }
+  }
+
+  trappaButton.addEventListener("click", () => showTrappa())
 });
 
 // TODO:

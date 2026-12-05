@@ -204,11 +204,12 @@ td {
 .trappa-box {
   box-sizing: border-box;
   width: 100%;
-  margin-top: 16px;
+  margin-top: 8px;
   padding: 10px;
   border: 1px solid var(--mid);
   border-radius: 10px;
   background: #ffffff;
+  margin-bottom: 8px;
 }
 
 .trappa-box h3 {
@@ -241,4 +242,9 @@ td {
   font-size: 13px;
   font-style: italic;
   margin-bottom: 0;
+}
+
+#show-trappa {
+  display: none;
+  text-align: right;
 }

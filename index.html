@@ -23,18 +23,7 @@
       <p id="description-heading"></p>
       <p id="description"></p>
       </div>
-      <nav id="filters">
-        <h4>Min. Milestone Year</h4>
-          <input type="range" min="1980" max="2026" value="2024" class="slider" id="year">
-          <span id="curr-year">2024</span>
-        <h4>Toggle Layers</h4>
-        <ul>
-          <li><input type="checkbox" id="trees" name="trees" value=" Trees">Trees</input><span style="color: #2c5530"> &#9679;</span></li>
-          <li><input type="checkbox" id="ceqr_shapes" name="ceqr_shapes" value="Tax Lots">Tax Lots</input><span style="color: #d38b5d"> &#9632;</span></li>
-          <li><input type="checkbox" id="traffic" name="traffic" value="Traffic">Traffic</input><span style="color: blue"> &lt; 50 |</span><span style="color: red"> | &gt; 1000</span></li>
-          <li><input type="checkbox" id="cats" name="cats" value="cats">Boiler Permits</input><span style="color: purple"> &#9679;</span></li>
-        </ul>
-      </nav>
+      <p id="show-trappa"><b>Show TRAPPA Instructions</b></p>
       <section id="trappa-instructions" class="trappa-box" hidden>
         <h3>Traffic Data of CEQR Projects for TRAPPA Input</h3>
         <p class="trappa-project" id="trappa-project-name"></p>
@@ -53,6 +42,22 @@
         </ol>
         <p class="trappa-units">Emission values are in tons/year.</p>
       </section>
+      <nav id="filters">
+        <h4>Available Data</h4>
+        <button id="trappa">TRAPPA</button>
+        <button id="eas">EAS / EIS</button>
+        <button id="Reset">Reset Filters</button>
+        <h4>Min. Milestone Year</h4>
+          <input type="range" min="1980" max="2026" value="2024" class="slider" id="year">
+          <span id="curr-year">2024</span>
+        <h4>Toggle Layers</h4>
+        <ul>
+          <li><input type="checkbox" id="trees" name="trees" value=" Trees">Trees</input><span style="color: #2c5530"> &#9679;</span></li>
+          <li><input type="checkbox" id="ceqr_shapes" name="ceqr_shapes" value="Tax Lots">Tax Lots</input><span style="color: #d38b5d"> &#9632;</span></li>
+          <li><input type="checkbox" id="traffic" name="traffic" value="Traffic">Traffic</input><span style="color: blue"> &lt; 50 |</span><span style="color: red"> | &gt; 1000</span></li>
+          <li><input type="checkbox" id="cats" name="cats" value="cats">Boiler Permits</input><span style="color: purple"> &#9679;</span></li>
+        </ul>
+      </nav>
     </div>
 
     </div>
