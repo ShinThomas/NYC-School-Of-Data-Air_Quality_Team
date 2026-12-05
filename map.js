@@ -180,10 +180,8 @@ map.on("load", async () => {
   });
 
 
- // filterByYear(2024);
-
-  map.setFilter("ceqr", ["==", ["get", "CEQR"], '16DEP012K']);
-
+  filterByYear(2024);
+  
   map.addControl(
     new maplibregl.NavigationControl({
       visualizePitch: true,
