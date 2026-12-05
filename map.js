@@ -1,5 +1,15 @@
 import * as maplibregl from "https://unpkg.com/maplibre-gl@^6.16.0/dist/maplibre-gl.mjs";
 
+const protocol = new pmtiles.Protocol();
+
+maplibregl.addProtocol('pmtiles', protocol.tile);
+
+
+const trappa_thing = await fetch(
+  "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/traffic_no_pdf.json"
+).then(response => response.json());
+
+
 // Filters
 function filterByCategory(category) {
   map.setFilter("ceqr", ["==", ["get", "project_status"], category]);
@@ -19,61 +29,15 @@ function toggleLayer(layer) {
   );
 }
 
-function toggleTaxLots() {
-
-  console.log('hello');
-   const checkbox = document.getElementById("ceqr_shapes");
-
-  const v = map.getLayoutProperty("ceqr_shapes-1", "visibility");
-  checkbox.checked = v == "visible" ? false : true;
-
-  map.setLayoutProperty(
-    "ceqr_shapes-1",
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-
-  map.setLayoutProperty(
-    "ceqr_shapes-2",
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-
-  map.setLayoutProperty(
-    "ceqr_shapes-3",
-    "visibility",
-    v == "visible" ? "none" : "visible",
-  );
-}
-
 function filterByYear(year) {
-  console.log(year);
-  map.setFilter("ceqr-1", [
-    "==",
+  map.setFilter("ceqr", [
+    ">=",
     ["get", "year"],
     Number(year)
   ]);
 
-  map.setFilter("ceqr-2", [
-    "==",
-    ["get", "year"],
-    Number(year)
-  ]);
-
-  map.setFilter("ceqr_shapes-1", [
-    "==",
-    ["get", "year"],
-    Number(year)
-  ]);
-
-  map.setFilter("ceqr_shapes-2", [
-    "==",
-    ["get", "year"],
-    Number(year)
-  ]);
-
-  map.setFilter("ceqr_shapes-3", [
-    "==",
+  map.setFilter("ceqr_shapes", [
+    ">=",
     ["get", "year"],
     Number(year)
   ]);
@@ -98,8 +62,8 @@ const tree_toggle = document.getElementById("trees");
 tree_toggle.addEventListener("change", () => toggleLayer("trees"));
 
 const tax_lots = document.getElementById("ceqr_shapes");
-tax_lots.addEventListener("change", function() {
-  toggleTaxLots();
+tax_lots.addEventListener("change", () => {
+  toggleLayer("ceqr_shapes");
 });
 const cats = document.getElementById("cats");
 cats.addEventListener("change", () => toggleLayer("cats"));
@@ -126,6 +90,8 @@ const map = new maplibregl.Map({
   style: "https://maps.gishub.org/styles/openstreetmap.json", // style URL
   center: map_center, // starting position [lng, lat]
   zoom: zoom, // starting zoom
+  maxZoom: 16,
+  minZoom: 10
 });
 
 map.on("load", async () => {
@@ -139,48 +105,17 @@ map.on("load", async () => {
     data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_2.geojson",
   });
 
-  map.addSource("ceqr_shapes-1", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes_1.geojson",
-  });
-
-  map.addSource("ceqr_shapes-2", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes_2.geojson",
-  });
-
-  map.addSource("ceqr_shapes-3", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes_3.geojson",
+  map.addSource("ceqr_shapes", {
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr_shapes.pmtiles"
   });
 
   // Plot the taxlots
   map.addLayer({
-    id: "ceqr_shapes-1",
+    id: "ceqr_shapes",
     type: "fill",
-    source: "ceqr_shapes-1",
-    layout: { visibility: "none" },
-    paint: {
-      "fill-color": "#d38b5d",
-      "fill-opacity": 0.7,
-    },
-  });
-
-  map.addLayer({
-    id: "ceqr_shapes-2",
-    type: "fill",
-    source: "ceqr_shapes-2",
-    layout: { visibility: "none" },
-    paint: {
-      "fill-color": "#d38b5d",
-      "fill-opacity": 0.7,
-    },
-  });
-
-  map.addLayer({
-    id: "ceqr_shapes-3",
-    type: "fill",
-    source: "ceqr_shapes-3",
+    source: "ceqr_shapes",
+    "source-layer": "polygons",
     layout: { visibility: "none" },
     paint: {
       "fill-color": "#d38b5d",
@@ -189,41 +124,40 @@ map.on("load", async () => {
   });
 
   map.addSource("trees", {
-    type: "geojson",
-    data: "data_cleaning/tree_census.geojson",
-    cluster: true,
-    clusterMaxZoom: 15, // Max zoom to cluster points on
-    clusterRadius: 4,
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/trees.pmtiles",
+
   });
 
   map.addLayer({
     id: "trees",
     type: "circle",
     source: "trees",
+    'source-layer': 'trees',
     layout: { visibility: "none" },
     paint: {
       "circle-color": "#2c5530",
       "circle-opacity": 0.5,
-      "circle-radius": ["step", ["get", "point_count"], 4, 5, 7, 10, 10],
     },
   });
 
   map.addSource("cats", {
-    type: "geojson",
-    data: "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/cats.geojson",
-    cluster: true,
-    clusterMaxZoom: 15, // Max zoom to cluster points on
-    clusterRadius: 4,
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/cats.pmtiles",
+   // cluster: true,
+   // clusterMaxZoom: 15, // Max zoom to cluster points on
+   // clusterRadius: 4,
   });
 
   map.addLayer({
     id: "cats",
     type: "circle",
     source: "cats",
+    "source-layer": "cats",
     layout: { visibility: "none" },
     paint: {
       "circle-color": "purple",
-      "circle-radius": ["step", ["get", "point_count"], 4, 5, 7, 10, 10],
+      "circle-radius": 3// ["step", ["get", "point_count"], 4, 5, 7, 10, 10],
     },
   });
 
@@ -252,7 +186,7 @@ map.on("load", async () => {
   });
 
   // Plot each project as 1 circle
-  map.addLayer({
+  /*map.addLayer({
     id: "ceqr-1",
     type: "circle",
     source: "ceqr-1",
@@ -274,9 +208,29 @@ map.on("load", async () => {
       "circle-stroke-width": 2,
       "circle-stroke-color": "#F3FFB6",
     },
+  });*/
+
+  map.addSource("ceqr", {
+    type: "vector",
+    url: "pmtiles://https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/ceqr.pmtiles"
+  })
+
+
+  map.addLayer({
+    id: "ceqr",
+    type: "circle",
+    source: "ceqr",
+    "source-layer": "ceqr",
+    paint: {
+      "circle-radius": 5,
+      "circle-color": "#739E82",
+      "circle-stroke-width": 2,
+      "circle-stroke-color": "#F3FFB6",
+    },
   });
 
-  filterByYear(2026);
+
+  filterByYear(2024);
 
   map.addControl(
     new maplibregl.NavigationControl({
@@ -296,7 +250,7 @@ function ceqrClick(e) {
   var current_zoom = map.getZoom();
   console.log(current_zoom);
 
-  if (current_zoom > 14) {
+  /*if (current_zoom > 14) {
     map.flyTo({
       center: map_center,
       zoom: zoom,
@@ -304,7 +258,7 @@ function ceqrClick(e) {
       curve: 1.4,
       essential: true,
     });
-  } else {
+  } else {*/
     map.flyTo({
       center: coordinates,
       zoom: 16,
@@ -312,10 +266,10 @@ function ceqrClick(e) {
       curve: 1.4,
       essential: true,
     });
-  }
+  /*}*/
 
   // On click: toggle visibility of taxlot
-  toggleTaxLots();
+  toggleLayer("ceqr_shapes");
   //toggleLayer("trees");
 
   const HTML = `
@@ -327,11 +281,10 @@ function ceqrClick(e) {
   // Display information
   new maplibregl.Popup().setLngLat(coordinates).setHTML(HTML).addTo(map);
 
-
   function showDesc() {
     const heading = document.getElementById("description-heading");
     const description = document.getElementById("description");
-    
+
     if (description.style.display == "none") {
       description.style.display = "block"
       heading.innerHTML = `<b>Hide Description</b>`
@@ -341,14 +294,24 @@ function ceqrClick(e) {
     }
   }
 
-  document.getElementById("info").innerHTML = `
+  if (properties.URL != undefined) {
+    document.getElementById("info").innerHTML = `
     <h1>${properties.project_name}</h1>
     <p><a href=${properties.URL}>Link</a></p>
     <p><b>Milestone Name: </b>${properties.milestone_name}</p>
     <p><b>Date: </b>${properties.date}</p>
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
     <p id="description" style="display: none">${properties.project_description}</p>
+    `; 
+  else {
+    document.getElementById("info").innerHTML = `
+    <h1>${properties.project_name}</h1>
+    <p><b>Milestone Name: </b>${properties.milestone_name}</p>
+    <p><b>Date: </b>${properties.date}</p>
+    <p id="description-heading" style="display:block"><b>Show Description</b></p>
+    <p id="description" style="display: none">${properties.project_description}</p>
     `;
+  }
 
   data.style.display = "block";
   data_details.innerHTML = `
@@ -395,13 +358,42 @@ function ceqrClick(e) {
     .catch(console.error);
 
   document.getElementById("description-heading").addEventListener("click", () => showDesc());
+
+  // Show TRAPPA instructions only when the selected project has matching data.
+  // Match its CEQR file ID first; use its project name if no file ID is available.
+  const projectFile = String(
+    properties.CEQR || properties.project_name || properties.URL || ""
+  ).match(/\d{2}[A-Z]{3}\d{3}[A-Z]/i)?.[0]?.toUpperCase();
+
+  const trappaRecord = trappa_thing.find(row => row.file === projectFile) ||
+    trappa_thing.find(row =>
+      String(row["\uFEFFproject_name"] || row.project_name || "").trim().toLowerCase() ===
+      String(properties.project_name || "").trim().toLowerCase()
+    );
+
+  const trappaBox = document.getElementById("trappa-instructions");
+  trappaBox.hidden = !trappaRecord;
+
+  if (trappaRecord) {
+    document.getElementById("trappa-project-name").textContent = properties.project_name;
+    document.getElementById("trappa-tract").textContent =
+      trappaRecord.tract_2020 || "not provided (look it up online)";
+
+    const pollutants = {
+      "trappa-nh3": "NH3_annual_emissions_change_tons_per_year",
+      "trappa-nox": "NOx_annual_emissions_change_tons_per_year",
+      "trappa-pm25": "PM2.5_annual_emissions_change_tons_per_year",
+      "trappa-so2": "SO2_annual_emissions_change_tons_per_year",
+      "trappa-voc": "VOC_annual_emissions_change_tons_per_year"
+    };
+
+    for (const [elementId, fieldName] of Object.entries(pollutants)) {
+      document.getElementById(elementId).textContent = trappaRecord[fieldName] ?? "N/A";
+    }
+  }
 }
 
-map.on("click", "ceqr-1", (e) => {
-  ceqrClick(e);
-});
-
-map.on("click", "ceqr-2", (e) => {
+map.on("click", "ceqr", (e) => {
   ceqrClick(e);
 });
 
@@ -430,14 +422,14 @@ map.on("zoom", () => {
 
 // TODO:
 // On double click, zoom back out and toggle shapes off
-/*On zoom, display: 
+/*On zoom, display:
 Trees
 Law 84 (color coded??????)
-CATS ---- MERGE WITH PLUTO and put on map as cloropleth? 
+CATS ---- MERGE WITH PLUTO and put on map as cloropleth?
 traffic volume
 project status
 model prediction
 EIS/EAS data
 Local sensor
-TRAPPA data*
+TRAPPA data* lindan will handle this one
 */

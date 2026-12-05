@@ -195,3 +195,50 @@ td {
   border-radius: 10px;
   display: none;
 }
+
+/* TRAPPA instructions for projects with matching traffic data */
+#infobar {
+  overflow-y: auto;
+}
+
+.trappa-box {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid var(--mid);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.trappa-box h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.trappa-box ol {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+
+.trappa-box li {
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.trappa-project {
+  font-weight: bold;
+}
+
+.trappa-value {
+  color: var(--primary-dark);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.trappa-units {
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 0;
+}
