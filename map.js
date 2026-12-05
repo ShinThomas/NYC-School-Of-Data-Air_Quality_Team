@@ -353,7 +353,7 @@ map.on("click", "ceqr", (e) => {
   function showTrappa() {
     if (trappaRecord && trappaBox.hidden) {
       trappaBox.hidden = false;
-      trappaButton.innerHTML = `<b>Hide TRAPPA Instructions</b>`
+      trappaButton.innerHTML = `<b>Hide TRAPPA Instructions</b>`;
     } else if (trappaRecord && !trappaBox.hidden) {
       trappaBox.hidden = true;
       trappaButton.innerHTML = `<b>Show TRAPPA Instructions</b>`;
