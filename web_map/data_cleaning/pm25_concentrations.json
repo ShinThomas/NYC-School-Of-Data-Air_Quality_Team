@@ -1,0 +1,2668 @@
+[
+    {
+        "10DCP001K": {
+            "location_1": {
+                "existing": 12.2,
+                "location_name": "JHS 126",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2009,
+                "averaging_period": "3-year average annual mean"
+            },
+            "location_2": {
+                "existing": 30.0,
+                "location_name": "JHS 126",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2009,
+                "averaging_period": "3-year average of the 24-hour maximum"
+            }
+        }
+    },
+    {
+        "10DCP020K": {
+            "location_1": {
+                "existing": 24.0,
+                "location_name": "Queens College 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            },
+            "location_2": {
+                "existing": 9.1,
+                "location_name": "Queens College 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            }
+        }
+    },
+    {
+        "10HPD025M": {
+            "location_1": {
+                "existing": 13.9,
+                "location_name": "Morrisania (F), IS 52 (Bronx)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2009,
+                "averaging_period": "3-year average annual mean"
+            },
+            "location_2": {
+                "existing": 48.3,
+                "location_name": "Morrisania (F), IS 52 (Bronx)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2009,
+                "averaging_period": "3-year average of the 24-hour maximum"
+            },
+            "location_3": {
+                "no_action": 2.8,
+                "location_name": "Unspecified location (p. 133)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_4": {
+                "no_action": 1.0,
+                "location_name": "Unspecified location (p. 133)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "11DCP008R": {
+            "location_1": {
+                "existing": 10.9,
+                "location_name": "Susan Wagner, Staten Island",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2008,
+                "averaging_period": "3-year average annual mean"
+            },
+            "location_2": {
+                "existing": 34.3,
+                "location_name": "Susan Wagner, Staten Island",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2008,
+                "averaging_period": "3-year average of the 24-hour maximum"
+            }
+        }
+    },
+    {
+        "11DCP068M": {
+            "location_1": {
+                "existing": 30.8,
+                "location_name": "P.S. 19, Manhattan",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 13.6,
+                "location_name": "P.S. 19, Manhattan",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "11DME013M": {
+            "location_1": {
+                "existing": 33.0,
+                "location_name": "PS 19, Manhattan",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2009
+            },
+            "location_2": {
+                "existing": 12.7,
+                "location_name": "PS 19, Manhattan",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2009
+            }
+        }
+    },
+    {
+        "12DCP160K": {
+            "location_1": {
+                "existing": 34.9,
+                "location_name": "P.S. 219 / Queens College 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2011
+            },
+            "location_2": {
+                "existing": 9.5,
+                "location_name": "P.S. 219 / Queens College 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2011
+            }
+        }
+    },
+    {
+        "13DCP047X": {
+            "location_1": {
+                "existing": 27.3,
+                "location_name": "Botanical Garden",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2011
+            },
+            "location_2": {
+                "existing": 10.0,
+                "location_name": "Botanical Garden",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2011
+            }
+        }
+    },
+    {
+        "13DCP094Q": {
+            "location_1": {
+                "with_action": 1.65,
+                "location_name": "North Tower facade",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2017
+            },
+            "location_2": {
+                "with_action": 0.04,
+                "location_name": "North Tower facade",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2017
+            }
+        }
+    },
+    {
+        "14DCP010K": {
+            "location_1": {
+                "existing": 24.0,
+                "location_name": "Queens College monitoring station",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            },
+            "location_2": {
+                "with_action": 2.69,
+                "location_name": "Building 3 Residential Uses (from Building 2 stack)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2016
+            },
+            "location_3": {
+                "with_action": 0.02,
+                "location_name": "Building 3 Residential Uses (from Building 2 stack)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2016
+            },
+            "location_4": {
+                "with_action": 4.68,
+                "location_name": "Building 2 Residential Uses (from Building 1 stack)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2016
+            },
+            "location_5": {
+                "with_action": 0.1,
+                "location_name": "Building 2 Residential Uses (from Building 1 stack)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2016
+            },
+            "location_6": {
+                "with_action": 2.1,
+                "location_name": "Future No-Build Buildings",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2016
+            },
+            "location_7": {
+                "with_action": 0.05,
+                "location_name": "Future No-Build Buildings",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2016
+            }
+        }
+    },
+    {
+        "14DCP043M": {
+            "location_1": {
+                "existing": 29.5,
+                "location_name": "P.S. 19",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2011
+            },
+            "location_2": {
+                "existing": 11.7,
+                "location_name": "P.S. 19",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2011
+            },
+            "location_3": {
+                "with_action": 1.2,
+                "location_name": "2170 Frederick Douglass Boulevard",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 0.21,
+                "location_name": "2170 Frederick Douglass Boulevard",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "14DCP084M": {
+            "location_1": {
+                "existing": 31.5,
+                "location_name": "CCNY",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 10.5,
+                "location_name": "CCNY",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "15DME001Q": {
+            "location_1": {
+                "with_action": 9.33,
+                "location_name": "CHRP Off-site Receptors",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2030
+            },
+            "location_2": {
+                "with_action": 25.71,
+                "location_name": "CHRP Off-site Receptors (natural gas)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2030
+            },
+            "location_3": {
+                "with_action": 28.91,
+                "location_name": "CHRP Off-site Receptors (oil)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2030
+            },
+            "location_4": {
+                "existing": 24.0,
+                "location_name": "Queens College 65-30 Kissena Blvd Parking Lot #6",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            },
+            "location_5": {
+                "existing": 9.0,
+                "location_name": "Queens College 65-30 Kissena Blvd Parking Lot #6",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            },
+            "location_6": {
+                "with_action": 0.23,
+                "location_name": "CHRP Maximum Incremental",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2030
+            },
+            "location_7": {
+                "with_action": 4.91,
+                "location_name": "CHRP Maximum Incremental (oil)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2030
+            },
+            "location_8": {
+                "with_action": 1.71,
+                "location_name": "CHRP Maximum Incremental (natural gas)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2030
+            }
+        }
+    },
+    {
+        "15DME005K": {
+            "location_1": {
+                "with_action": 1.38,
+                "location_name": "Unspecified location (p. 186)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_2": {
+                "existing": 27.9,
+                "location_name": "Unspecified location (p. 186)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 0.15,
+                "location_name": "Unspecified location (p. 186)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_4": {
+                "existing": 25.3,
+                "location_name": "Division Street, NY",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 0.04,
+                "location_name": "neighborhood scale",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_6": {
+                "with_action": 3.58,
+                "location_name": "on the Proposed Project",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_7": {
+                "with_action": 0.1,
+                "location_name": "on the Proposed Project",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            }
+        }
+    },
+    {
+        "15DOS007M": {
+            "location_1": {
+                "existing": 22.0,
+                "location_name": "JHS 45",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 9.0,
+                "location_name": "JHS 45",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 3.9,
+                "location_name": "off-site receptor",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2017
+            },
+            "location_4": {
+                "with_action": 0.09,
+                "location_name": "off-site receptor",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2017
+            },
+            "location_5": {
+                "with_action": 0.002,
+                "location_name": "neighborhood-scale receptor grid",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2017
+            }
+        }
+    },
+    {
+        "16DEP012K": {
+            "location_1": {
+                "existing": 17.2,
+                "location_name": "Unspecified location (p. 34)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 24.9,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2026
+            },
+            "location_3": {
+                "with_action": 5.1,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2026
+            },
+            "location_4": {
+                "existing": 17.2,
+                "location_name": "Unspecified location (p. 37)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 6.2,
+                "location_name": "Unspecified location (p. 34)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2026
+            },
+            "location_6": {
+                "with_action": 0.24,
+                "location_name": "discrete or ground level receptor",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2026
+            }
+        }
+    },
+    {
+        "16DOT007M": {
+            "location_1": {
+                "existing": 24.0,
+                "location_name": "JHS 45",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            },
+            "location_2": {
+                "existing": 9.9,
+                "location_name": "JHS 45",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2012
+            }
+        }
+    },
+    {
+        "17DCP048M": {
+            "location_1": {
+                "existing": 23.7,
+                "location_name": "JHS 45, Manhattan",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "17DCP067K": {
+            "location_1": {
+                "existing": 23.0,
+                "location_name": "Brooklyn JHS-126 monitoring station",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 24.3,
+                "location_name": "Far Sidewalk (65 ft from vent)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_3": {
+                "existing": 23.0,
+                "with_action": 23.7,
+                "location_name": "Near Sidewalk (5 ft from vent)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_4": {
+                "with_action": 23.7,
+                "location_name": "Window Above (17 ft from vent)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_5": {
+                "with_action": 0.81,
+                "location_name": "Site 1 on Site 3",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_6": {
+                "with_action": 0.03,
+                "location_name": "Site 1 on Site 3",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_7": {
+                "with_action": 0.94,
+                "location_name": "Site 2 North-Eastern Section on Site 2 Southern Section",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_8": {
+                "with_action": 0.04,
+                "location_name": "Site 2 North-Eastern Section on Site 2 Southern Section",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_9": {
+                "with_action": 0.43,
+                "location_name": "Site 2 Southern Section on Site 2 North-Eastern Section",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_10": {
+                "with_action": 0.02,
+                "location_name": "Site 2 Southern Section on Site 2 North-Eastern Section",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_11": {
+                "with_action": 0.33,
+                "location_name": "Site 3 on Site 1",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_12": {
+                "with_action": 0.02,
+                "location_name": "Site 3 on Site 1",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_13": {
+                "with_action": 4.63,
+                "location_name": "Site 1 on Existing 33-story Tivoli Towers",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_14": {
+                "with_action": 0.12,
+                "location_name": "Site 1 on Existing 33-story Tivoli Towers",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_15": {
+                "with_action": 3.66,
+                "location_name": "Site 2 (Two Stacks) on Existing 33-story Tivoli Towers",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_16": {
+                "with_action": 0.15,
+                "location_name": "Site 2 (Two Stacks) on Existing 33-story Tivoli Towers",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_17": {
+                "with_action": 1.16,
+                "location_name": "Site 3 on Existing 33-story Tivoli Towers",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_18": {
+                "with_action": 4.95,
+                "location_name": "Combined Site 1/Site 3 on Existing 33-story Tivoli Towers",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_19": {
+                "with_action": 0.13,
+                "location_name": "Combined Site 1/Site 3 on Existing 33-story Tivoli Towers",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "17DCP069R": {
+            "location_1": {
+                "no_action": 1.29,
+                "with_action": 1.51,
+                "location_name": "Edgewater Street and Lynhurst Avenue",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_2": {
+                "no_action": 0.029,
+                "with_action": 0.034,
+                "location_name": "Edgewater Street and Lynhurst Avenue",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2019
+            },
+            "location_3": {
+                "with_action": 10.58,
+                "location_name": "Lowest Elevation with Impact (136 feet)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 0.31,
+                "location_name": "Lowest Elevation with Impact (136 feet)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 0.75,
+                "location_name": "Marine Terminal Analysis",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_6": {
+                "with_action": 0.149,
+                "location_name": "Marine Terminal Analysis",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_7": {
+                "with_action": 3.73,
+                "location_name": "Pouch Terminal Facility (No Downwash)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_8": {
+                "with_action": 1.94,
+                "location_name": "Pouch Terminal Facility (Downwash)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_9": {
+                "with_action": 0.09,
+                "location_name": "Pouch Terminal Facility (No Downwash)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_10": {
+                "with_action": 0.07,
+                "location_name": "Pouch Terminal Facility (Downwash)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "17DCP075X": {
+            "location_1": {
+                "existing": 25.7,
+                "location_name": "Botanical Gardens",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2014
+            },
+            "location_2": {
+                "existing": 9.3,
+                "location_name": "Botanical Gardens",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2014
+            },
+            "location_3": {
+                "with_action": 25.7,
+                "location_name": "Building B on Buildings A and C, East stack",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 9.3,
+                "location_name": "Building B on Buildings A and C, East stack",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 25.7,
+                "location_name": "Building B on Buildings A and C, West stack",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_6": {
+                "with_action": 9.3,
+                "location_name": "Building B on Buildings A and C, West stack",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_7": {
+                "with_action": 0.003784,
+                "location_name": "Unspecified location (p. 183)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_8": {
+                "with_action": 0.001387,
+                "location_name": "Unspecified location (p. 183)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "17DCP149M": {
+            "location_1": {
+                "existing": 25.6,
+                "location_name": "School PS 19, 185 1st Avenue",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 11.0,
+                "location_name": "School PS 19, 185 1st Avenue",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 0.02,
+                "location_name": "Site 1",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_4": {
+                "with_action": 0.37,
+                "location_name": "Site 1",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_5": {
+                "with_action": 0.04,
+                "location_name": "Site 3",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_6": {
+                "with_action": 1.3,
+                "location_name": "Site 3",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_7": {
+                "with_action": 0.05,
+                "location_name": "Site 4",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_8": {
+                "with_action": 2.1,
+                "location_name": "Site 4",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_9": {
+                "with_action": 0.05,
+                "location_name": "Site 5",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_10": {
+                "with_action": 1.2,
+                "location_name": "Site 5",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2027
+            },
+            "location_11": {
+                "with_action": 0.03,
+                "location_name": "Site 1 (from 1385 Broadway)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_12": {
+                "with_action": 0.19,
+                "location_name": "Site 1 (from 1385 Broadway)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_13": {
+                "with_action": 0.09,
+                "location_name": "Site 5 (from 620 8th Avenue)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_14": {
+                "with_action": 2.7,
+                "location_name": "Site 5 (from 620 8th Avenue)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "17DME003Q": {
+            "location_1": {
+                "with_action": 3.46,
+                "location_name": "Unspecified location (p. 154)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 19.7,
+                "location_name": "Queens College, Queens",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 0.26,
+                "location_name": "discrete",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 0.02,
+                "location_name": "neighborhood",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "17HPD039X": {
+            "location_1": {
+                "existing": 9.3,
+                "location_name": "Unspecified location (p. 133)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 25.8,
+                "location_name": "Bronx Botanical Garden (Pfizer Lab) monitoring station",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 3.51,
+                "location_name": "Existing 17-story Building",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2019
+            },
+            "location_4": {
+                "with_action": 0.11,
+                "location_name": "Existing 17-story Building",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2019
+            }
+        }
+    },
+    {
+        "18DCP039M": {
+            "location_1": {
+                "with_action": 3.0,
+                "location_name": "Site 1a",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 0.16,
+                "location_name": "Site 1a",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 2.9,
+                "location_name": "Site 1b",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 0.16,
+                "location_name": "Site 1b",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 0.6,
+                "location_name": "Site 1c",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_6": {
+                "with_action": 0.03,
+                "location_name": "Site 1c",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "18DCP044K": {
+            "location_1": {
+                "existing": 16.7,
+                "location_name": "Queens College 2 Station",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 0.31,
+                "location_name": "Projected Site 1 (#2 fuel oil)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 0.37,
+                "location_name": "Projected Site 2 (#2 fuel oil)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 10.33,
+                "location_name": "Projected Site 1 (#2 fuel oil)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 8.41,
+                "location_name": "Projected Site 2 (#2 fuel oil)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_6": {
+                "with_action": 0.07,
+                "location_name": "Projected Site 1 (natural gas)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_7": {
+                "with_action": 0.16,
+                "location_name": "Projected Site 2 (natural gas)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_8": {
+                "with_action": 2.2,
+                "location_name": "Projected Site 1 (natural gas)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_9": {
+                "with_action": 2.88,
+                "location_name": "Projected Site 2 (natural gas)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_10": {
+                "with_action": 0.14,
+                "location_name": "Cumulative Modeling Result firing natural gas",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_11": {
+                "with_action": 3.3,
+                "location_name": "Cumulative Modeling Result firing natural gas",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "18DCP045Q": {
+            "location_1": {
+                "existing": 19.7,
+                "location_name": "Queens College 2 monitoring station",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 7.5,
+                "location_name": "Queens College 2 monitoring station",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "18DCP105K": {
+            "location_1": {
+                "existing": 20.5,
+                "location_name": "JHS 126",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2016
+            },
+            "location_2": {
+                "existing": 8.6,
+                "location_name": "JHS 126",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2016
+            },
+            "location_3": {
+                "with_action": 0.6,
+                "location_name": "Site 3",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2021
+            },
+            "location_4": {
+                "with_action": 0.04,
+                "location_name": "Site 3",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2021
+            },
+            "location_5": {
+                "with_action": 0.26,
+                "location_name": "Site 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2021
+            },
+            "location_6": {
+                "with_action": 0.02,
+                "location_name": "Site 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2021
+            }
+        }
+    },
+    {
+        "18DCP177K": {
+            "location_1": {
+                "existing": 18.9,
+                "location_name": "Unspecified location (p. 110)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 0.03,
+                "location_name": "RWCDS Projected Site 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_3": {
+                "existing": 0.25,
+                "location_name": "RWCDS Projected Site 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "18DEP033M": {
+            "location_1": {
+                "existing": 19.6,
+                "location_name": "IS 52",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 5.51,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2022
+            },
+            "location_3": {
+                "with_action": 0.26,
+                "location_name": "Discrete",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2022
+            },
+            "location_4": {
+                "with_action": 0.02,
+                "location_name": "Neighborhood",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2022
+            }
+        }
+    },
+    {
+        "19DCP157K": {
+            "location_1": {
+                "existing": 19.6,
+                "location_name": "JHS 126",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "19DHS003Q": {
+            "location_1": {
+                "existing": 18.9,
+                "location_name": "Unspecified location (p. 43)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "19DME005M": {
+            "location_1": {
+                "existing": 19.6,
+                "location_name": "IS 52",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2017
+            },
+            "location_2": {
+                "existing": 8.0,
+                "location_name": "IS 52",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2017
+            },
+            "location_3": {
+                "with_action": 2.31,
+                "location_name": "516 West 143rd Street",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2020
+            },
+            "location_4": {
+                "with_action": 0.1,
+                "location_name": "516 West 143rd Street",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2020
+            }
+        }
+    },
+    {
+        "20DCP083Q": {
+            "location_1": {
+                "no_action": 27.11,
+                "with_action": 27.35,
+                "location_name": "38th Avenue Extension/Janet Place",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_2": {
+                "no_action": 0.977,
+                "with_action": 0.918,
+                "location_name": "38th Avenue Extension/Janet Place",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_3": {
+                "no_action": 28.92,
+                "with_action": 28.81,
+                "location_name": "38th Avenue/College Point Boulevard",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_4": {
+                "no_action": 0.767,
+                "with_action": 0.767,
+                "location_name": "38th Avenue/College Point Boulevard",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_5": {
+                "no_action": 28.92,
+                "with_action": 28.81,
+                "location_name": "College Point Boulevard & 36th Avenue",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_6": {
+                "with_action": 1.22,
+                "location_name": "Construction Site Sources",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2021
+            },
+            "location_7": {
+                "with_action": 0.23,
+                "location_name": "Construction Site Sources",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2021
+            },
+            "location_8": {
+                "existing": 23.9,
+                "location_name": "Harper Street Asphalt Plant and Best Concrete Mix Corp.",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_9": {
+                "existing": 7.3,
+                "location_name": "Harper Street Asphalt Plant and Best Concrete Mix Corp.",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": null
+            },
+            "location_10": {
+                "existing": 17.7,
+                "with_action": 18.3,
+                "location_name": "Northern Boulevard / Site 4",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2025
+            },
+            "location_11": {
+                "existing": 7.0,
+                "with_action": 7.1,
+                "location_name": "Northern Boulevard / Site 4",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2025
+            },
+            "location_12": {
+                "existing": 17.7,
+                "location_name": "Queens College 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_13": {
+                "existing": 7.0,
+                "location_name": "Queens College 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_14": {
+                "no_action": 26.78,
+                "with_action": 27.69,
+                "location_name": "Roosevelt Avenue/ Transverse Road",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_15": {
+                "no_action": 1.019,
+                "with_action": 1.062,
+                "location_name": "Roosevelt Avenue/ Transverse Road",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_16": {
+                "no_action": 1.019,
+                "with_action": 1.062,
+                "location_name": "Roosevelt Avenue/College Point Boulevard",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_17": {
+                "with_action": 6.45,
+                "location_name": "1, Lot 7",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_18": {
+                "with_action": 0.18,
+                "location_name": "1, Lot 7",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_19": {
+                "with_action": 7.68,
+                "location_name": "1, Lot 8",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_20": {
+                "with_action": 0.26,
+                "location_name": "1, Lot 8",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_21": {
+                "with_action": 4.78,
+                "location_name": "1, Lot 9",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_22": {
+                "with_action": 0.18,
+                "location_name": "1, Lot 9",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_23": {
+                "with_action": 4.76,
+                "location_name": "2A",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_24": {
+                "with_action": 0.28,
+                "location_name": "2A",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_25": {
+                "with_action": 4.17,
+                "location_name": "2B",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_26": {
+                "with_action": 0.28,
+                "location_name": "2B",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_27": {
+                "with_action": 4.98,
+                "location_name": "3A, 147' Tier",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_28": {
+                "with_action": 0.18,
+                "location_name": "3A, 147' Tier",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_29": {
+                "with_action": 4.57,
+                "location_name": "3A, 237' Tier",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_30": {
+                "with_action": 0.26,
+                "location_name": "3A, 237' Tier",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_31": {
+                "with_action": 3.68,
+                "location_name": "3B, 237' Tier",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_32": {
+                "with_action": 0.26,
+                "location_name": "3B, 237' Tier",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_33": {
+                "with_action": 6.45,
+                "location_name": "Cluster 1 (1, Lot 7 and 1, Lot 9)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_34": {
+                "with_action": 0.22,
+                "location_name": "Cluster 1 (1, Lot 7 and 1, Lot 9)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_35": {
+                "with_action": 4.63,
+                "location_name": "Cluster 2 (2B and 3A, 237' Tier)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_36": {
+                "with_action": 0.3,
+                "location_name": "Cluster 2 (2B and 3A, 237' Tier)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_37": {
+                "existing": 0.25,
+                "location_name": "Existing Paint Spray Booths",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "20DEP042U": {
+            "location_1": {
+                "existing": 19.9,
+                "location_name": "Bronx Botanical Garden, Bronx",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 8.1,
+                "location_name": "Bronx Botanical Garden, Bronx",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "21DCP044X": {
+            "location_1": {
+                "existing": 7.6,
+                "location_name": "IS 52",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "21DCP080M": {
+            "location_1": {
+                "existing": 18.3,
+                "location_name": "JHS 126, Brooklyn",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 7.6,
+                "location_name": "JHS 126, Brooklyn",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "21DCP114Q": {
+            "location_1": {
+                "existing": 18.3,
+                "location_name": "JHS 45",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_2": {
+                "existing": 7.5,
+                "location_name": "JHS 45",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_3": {
+                "with_action": 4.31,
+                "location_name": "3 Custom Woodworking Facilities",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_4": {
+                "with_action": 0.29,
+                "location_name": "3 Custom Woodworking Facilities",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_5": {
+                "with_action": 2.59,
+                "location_name": "3 Art Frame Facilities",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_6": {
+                "with_action": 0.04,
+                "location_name": "3 Art Frame Facilities",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_7": {
+                "with_action": 0.98,
+                "location_name": "Ravenswood Turbines 100% capacity",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_8": {
+                "with_action": 0.001,
+                "location_name": "Ravenswood Turbines 100% capacity",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_9": {
+                "with_action": 1.08,
+                "location_name": "Ravenswood Turbines 75% capacity",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_10": {
+                "with_action": 0.001,
+                "location_name": "Ravenswood Turbines 75% capacity",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2024
+            }
+        }
+    },
+    {
+        "21DCP170K": {
+            "location_1": {
+                "existing": 19.7,
+                "location_name": "Division Street",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_2": {
+                "existing": 9.0,
+                "location_name": "Division Street",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_3": {
+                "existing": 19.7,
+                "location_name": "Division Street (F)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_4": {
+                "existing": 9.0,
+                "location_name": "Division Street (F)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_5": {
+                "existing": 19.7,
+                "location_name": "Potential Development Site",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_6": {
+                "existing": 9.0,
+                "with_action": 9.28,
+                "location_name": "Potential Development Site",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_7": {
+                "existing": 19.7,
+                "location_name": "Projected 2-on-Tower 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_8": {
+                "existing": 9.0,
+                "with_action": 9.15,
+                "location_name": "Projected 2-on-Tower 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_9": {
+                "existing": 19.7,
+                "location_name": "Projected Development Site 1 Tower 1",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_10": {
+                "existing": 9.0,
+                "with_action": 9.14,
+                "location_name": "Projected Development Site 1 Tower 1",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_11": {
+                "existing": 19.7,
+                "with_action": 22.5,
+                "location_name": "Tower 2-on-Projected 2",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_12": {
+                "existing": 9.0,
+                "with_action": 9.12,
+                "location_name": "Tower 2-on-Projected 2",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_13": {
+                "with_action": 1.08,
+                "location_name": "Pacific Street and Classon Avenue",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2024
+            },
+            "location_14": {
+                "with_action": 0.02,
+                "location_name": "Pacific Street and Classon Avenue",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2024
+            }
+        }
+    },
+    {
+        "21DCP182Y": {
+            "location_1": {
+                "existing": 19.4,
+                "location_name": "Richmond Post Office, 364 Port Richmond Avenue",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_2": {
+                "existing": 7.5,
+                "location_name": "Richmond Post Office, 364 Port Richmond Avenue",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_3": {
+                "existing": 19.4,
+                "with_action": 25.36,
+                "location_name": "Site 1",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_4": {
+                "existing": 7.5,
+                "with_action": 7.7,
+                "location_name": "Site 1",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_5": {
+                "existing": 19.4,
+                "location_name": "Site 1 / Site 4",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_6": {
+                "existing": 7.5,
+                "location_name": "Site 1 / Site 4",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_7": {
+                "existing": 19.4,
+                "with_action": 20.53,
+                "location_name": "Site 4",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_8": {
+                "existing": 7.5,
+                "with_action": 7.54,
+                "location_name": "Site 4",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_9": {
+                "existing": 19.4,
+                "with_action": 27.07,
+                "location_name": "Site 5",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_10": {
+                "existing": 7.5,
+                "with_action": 7.73,
+                "location_name": "Site 5",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_11": {
+                "existing": 19.4,
+                "location_name": "Site 5 / Site 6",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_12": {
+                "existing": 7.5,
+                "location_name": "Site 5 / Site 6",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_13": {
+                "existing": 19.4,
+                "with_action": 25.02,
+                "location_name": "Site 6",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            },
+            "location_14": {
+                "existing": 7.5,
+                "with_action": 7.61,
+                "location_name": "Site 6",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2031
+            }
+        }
+    },
+    {
+        "21DCP196Q": {
+            "location_1": {
+                "with_action": 8.23,
+                "location_name": "Unspecified location (p. 154)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_2": {
+                "no_action": 24.5,
+                "with_action": 25.1,
+                "location_name": "19th Avenue and 37th Street",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_3": {
+                "no_action": 7.78,
+                "with_action": 7.82,
+                "location_name": "19th Avenue and 37th Street",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_4": {
+                "with_action": 0.21,
+                "location_name": "Discrete",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_5": {
+                "existing": 18.3,
+                "location_name": "JHS 45",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_6": {
+                "existing": 18.3,
+                "location_name": "JHS 45, Brooklyn",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_7": {
+                "existing": 7.6,
+                "location_name": "JHS 45, Brooklyn",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_8": {
+                "with_action": 0.0067,
+                "location_name": "Neighborhood",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_9": {
+                "with_action": 15.0,
+                "location_name": "Steinway Piano Factory impact",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_10": {
+                "with_action": 2.7,
+                "location_name": "Steinway Piano Factory impact",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_11": {
+                "with_action": 1.73,
+                "location_name": "air intake receptor",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2023
+            },
+            "location_12": {
+                "with_action": 0.29,
+                "location_name": "air intake receptor",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2023
+            }
+        }
+    },
+    {
+        "22DCP149K": {
+            "location_1": {
+                "with_action": 5.9,
+                "location_name": "Unspecified location (p. 194)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_2": {
+                "with_action": 0.29,
+                "location_name": "Unspecified location (p. 194)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_3": {
+                "existing": 18.7,
+                "location_name": "JHS 126",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_4": {
+                "existing": 7.6,
+                "location_name": "JHS 126",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "22DEP037M": {
+            "location_1": {
+                "with_action": 2.99,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2022
+            },
+            "location_2": {
+                "with_action": 0.07,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2022
+            },
+            "location_3": {
+                "existing": 19.7,
+                "location_name": "Division Street, Manhattan",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "22DEP056M": {
+            "location_1": {
+                "existing": 19.7,
+                "location_name": "Division Street, Manhattan",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 3.64,
+                "location_name": "Unspecified location (p. 36)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2023
+            },
+            "location_3": {
+                "with_action": 0.28,
+                "location_name": "Unspecified location (p. 36)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": 2023
+            },
+            "location_4": {
+                "with_action": 3.73,
+                "location_name": "Unspecified location (p. 37)",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2023
+            }
+        }
+    },
+    {
+        "23DCP058M": {
+            "location_1": {
+                "existing": 18.5,
+                "location_name": "Manhattan JHS-45 monitoring station",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 7.4,
+                "location_name": "Manhattan JHS-45 monitoring station",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 20.2,
+                "location_name": "With-Action RWCDS (with downwash, fuel oil #2)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_4": {
+                "with_action": 7.4,
+                "location_name": "With-Action RWCDS (with downwash, fuel oil #2)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_5": {
+                "with_action": 19.3,
+                "location_name": "With-Action RWCDS (with downwash, natural gas)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            },
+            "location_6": {
+                "with_action": 7.4,
+                "location_name": "With-Action RWCDS (with downwash, natural gas)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2025
+            }
+        }
+    },
+    {
+        "23DCP118M": {
+            "location_1": {
+                "existing": 18.3,
+                "location_name": "JHS 45, Brooklyn",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 7.6,
+                "location_name": "JHS 45, Brooklyn",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "24DCP004Y": {
+            "location_1": {
+                "existing": 16.9,
+                "location_name": "Queens College",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2022
+            },
+            "location_2": {
+                "existing": 6.4,
+                "location_name": "Queens College",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2022
+            },
+            "location_3": {
+                "with_action": 17.1,
+                "location_name": "Site 1 Flagpole",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_4": {
+                "with_action": 6.4,
+                "location_name": "Site 1 Flagpole",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_5": {
+                "with_action": 17.2,
+                "location_name": "Site 1 Ground Level",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_6": {
+                "with_action": 6.5,
+                "location_name": "Site 1 Ground Level",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_7": {
+                "with_action": 18.3,
+                "location_name": "Site 3 Flagpole",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_8": {
+                "with_action": 19.2,
+                "location_name": "Site 3 Ground Level",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_9": {
+                "with_action": 22.1,
+                "location_name": "Site 4 Brewery Flagpole",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_10": {
+                "with_action": 24.1,
+                "location_name": "Site 4 Brewery Ground Level",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_11": {
+                "with_action": 29.0,
+                "location_name": "Site 5 Brewery Flagpole",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_12": {
+                "with_action": 33.5,
+                "location_name": "Site 5 Brewery Ground Level",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_13": {
+                "with_action": 29.4,
+                "location_name": "Site 5 Cumulative Flagpole",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_14": {
+                "with_action": 8.5,
+                "location_name": "Site 5 Cumulative Flagpole",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_15": {
+                "with_action": 34.2,
+                "location_name": "Site 5 Cumulative Ground Level",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            },
+            "location_16": {
+                "with_action": 9.3,
+                "location_name": "Site 5 Cumulative Ground Level",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2033
+            }
+        }
+    },
+    {
+        "24DCP061R": {
+            "location_1": {
+                "existing": 19.4,
+                "location_name": "Port Richmond, Staten Island",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "with_action": 1.77,
+                "location_name": "Project-on-Project",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 0.08,
+                "location_name": "Project-on-Project",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_4": {
+                "with_action": 1.12,
+                "location_name": "Project-on-Existing",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": null
+            },
+            "location_5": {
+                "with_action": 0.05,
+                "location_name": "Project-on-Existing",
+                "n_hours": 8760,
+                "is_annual": true,
+                "is_increment": true,
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "24DHS004X": {
+            "location_1": {
+                "existing": 16.8,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 6.0,
+                "location_name": "Unspecified location (p. 35)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_3": {
+                "with_action": 17.81,
+                "location_name": "Unspecified location (p. 36)",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_4": {
+                "with_action": 6.42,
+                "location_name": "Unspecified location (p. 36)",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2023
+            },
+            "location_5": {
+                "existing": 7.0,
+                "location_name": "Botanical Garden",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2022
+            },
+            "location_6": {
+                "with_action": 21.9,
+                "location_name": "VA Hospital",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "official_total",
+                "analysis_year": 2024
+            },
+            "location_7": {
+                "with_action": 8.5,
+                "location_name": "VA Hospital",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "official_total",
+                "analysis_year": 2024
+            }
+        }
+    },
+    {
+        "25DEP031R": {
+            "location_1": {
+                "existing": 20.9,
+                "location_name": "364 Port Richmond Ave, S.I., NY 10302",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            },
+            "location_2": {
+                "existing": 7.6,
+                "location_name": "364 Port Richmond Ave, S.I., NY 10302",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": 2019
+            }
+        }
+    },
+    {
+        "26DCP094K": {
+            "location_1": {
+                "existing": 18.3,
+                "location_name": "JHS 126",
+                "n_hours": 24,
+                "is_annual": false,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            },
+            "location_2": {
+                "existing": 7.6,
+                "location_name": "JHS 126",
+                "n_hours": 8760,
+                "is_annual": true,
+                "value_type": "inferred_total",
+                "analysis_year": null
+            }
+        }
+    },
+    {
+        "26DHS011X": {
+            "location_1": {
+                "with_action": 0.2,
+                "location_name": "Project Location",
+                "n_hours": 24,
+                "is_annual": false,
+                "is_increment": true,
+                "analysis_year": 2025
+            }
+        }
+    }
+]
