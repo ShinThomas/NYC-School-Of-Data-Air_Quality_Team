@@ -40,6 +40,25 @@
           <li><input type="checkbox" id="cats" name="cats" value="cats">Boiler Permits</input><span style="color: purple"> &#9679;</span></li>
         </ul>
       </nav>
+      <section id="trappa-instructions" class="trappa-box" hidden>
+        <h3>Traffic Data of CEQR Projects for TRAPPA Input</h3>
+        <p class="trappa-project" id="trappa-project-name"></p>
+        <ol>
+          <li>Give your model a name.</li>
+          <li>Look up census tract <strong id="trappa-tract"></strong> online, then select that area on the TRAPPA map.</li>
+          <li>Open <strong>Modify Traffic and Emissions</strong>.</li>
+          <li>Set <strong>Emission Type</strong> to <strong>Highway Vehicles (Off-network)</strong>.</li>
+          <li>Switch from <strong>Percent Change</strong> to <strong>Tons/Year Change</strong>, then click <strong>Set Emission Changes</strong>.</li>
+          <li>Enter <strong>NH3</strong>: <span class="trappa-value" id="trappa-nh3"></span></li>
+          <li>Enter <strong>NOx</strong>: <span class="trappa-value" id="trappa-nox"></span></li>
+          <li>Enter <strong>PM2.5</strong>: <span class="trappa-value" id="trappa-pm25"></span></li>
+          <li>Enter <strong>SO2</strong>: <span class="trappa-value" id="trappa-so2"></span></li>
+          <li>Enter <strong>VOC</strong>: <span class="trappa-value" id="trappa-voc"></span></li>
+          <li>Click <strong>Set</strong>, then <strong>Run</strong> in the top-right corner.</li>
+        </ol>
+        <p class="trappa-units">Emission values are in tons/year.</p>
+      </section>
+    </div>
 
     </div>
   <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>

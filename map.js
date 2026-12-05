@@ -242,8 +242,6 @@ function ceqrClick(e) {
   const coordinates = feature.geometry.coordinates;
   const properties = feature.properties;
 
-  const ceqr = properties.CEQR;
-
   var current_zoom = map.getZoom();
   console.log(current_zoom);
 
@@ -277,11 +275,10 @@ function ceqrClick(e) {
   // Display information
   new maplibregl.Popup().setLngLat(coordinates).setHTML(HTML).addTo(map);
 
-
   function showDesc() {
     const heading = document.getElementById("description-heading");
     const description = document.getElementById("description");
-    
+
     if (description.style.display == "none") {
       description.style.display = "block"
       heading.innerHTML = `<b>Hide Description</b>`
@@ -308,6 +305,42 @@ function ceqrClick(e) {
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
     <p id="description" style="display: none">${properties.project_description}</p>
     `;
+
+  data.style.display = "block";
+  data_details.innerHTML = `<p>this is where the data would go? in a table</p>`;
+
+  // Show TRAPPA instructions only when the selected project has matching data.
+  // Match its CEQR file ID first; use its project name if no file ID is available.
+  const projectFile = String(
+    properties.file || properties.filename || properties.file_name || properties.URL || ""
+  ).match(/\d{2}[A-Z]{3}\d{3}[A-Z]/i)?.[0]?.toUpperCase();
+
+  const trappaRecord = trappa_thing.find(row => row.file === projectFile) ||
+    trappa_thing.find(row =>
+      String(row["\uFEFFproject_name"] || row.project_name || "").trim().toLowerCase() ===
+      String(properties.project_name || "").trim().toLowerCase()
+    );
+
+  const trappaBox = document.getElementById("trappa-instructions");
+  trappaBox.hidden = !trappaRecord;
+
+  if (trappaRecord) {
+    document.getElementById("trappa-project-name").textContent = properties.project_name;
+    document.getElementById("trappa-tract").textContent =
+      trappaRecord.tract_2020 || "not provided (look it up online)";
+
+    const pollutants = {
+      "trappa-nh3": "NH3_annual_emissions_change_tons_per_year",
+      "trappa-nox": "NOx_annual_emissions_change_tons_per_year",
+      "trappa-pm25": "PM2.5_annual_emissions_change_tons_per_year",
+      "trappa-so2": "SO2_annual_emissions_change_tons_per_year",
+      "trappa-voc": "VOC_annual_emissions_change_tons_per_year"
+    };
+
+    for (const [elementId, fieldName] of Object.entries(pollutants)) {
+      document.getElementById(elementId).textContent = trappaRecord[fieldName] ?? "N/A";
+    }
+  }
   };
 
   data.style.display = "block";
@@ -353,5 +386,5 @@ project status
 model prediction
 EIS/EAS data
 Local sensor
-TRAPPA data*
+TRAPPA data* lindan will handle this one
 */
