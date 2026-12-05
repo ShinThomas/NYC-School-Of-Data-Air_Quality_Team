@@ -205,8 +205,8 @@ td {
   box-sizing: border-box;
   width: 100%;
   margin-top: 16px;
-  padding: 12px;
-  border: 2px solid var(--mid);
+  padding: 10px;
+  border: 1px solid var(--mid);
   border-radius: 10px;
   background: #ffffff;
 }

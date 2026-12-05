@@ -5,6 +5,11 @@ const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
 
 
+const trappa_thing = await fetch(
+  "https://ebjkcnxggyaiututphip.supabase.co/storage/v1/object/public/ceqr_data/traffic_no_pdf.json"
+).then(response => response.json());
+
+
 // Filters
 function filterByCategory(category) {
   map.setFilter("ceqr", ["==", ["get", "project_status"], category]);
@@ -236,6 +241,7 @@ map.on("load", async () => {
   );
 });
 
+
 function ceqrClick(e) {
   const feature = e.features[0];
 
@@ -245,7 +251,7 @@ function ceqrClick(e) {
   var current_zoom = map.getZoom();
   console.log(current_zoom);
 
-  if (current_zoom > 14) {
+  /*if (current_zoom > 14) {
     map.flyTo({
       center: map_center,
       zoom: zoom,
@@ -253,7 +259,7 @@ function ceqrClick(e) {
       curve: 1.4,
       essential: true,
     });
-  } else {
+  } else {*/
     map.flyTo({
       center: coordinates,
       zoom: 16,
@@ -261,10 +267,11 @@ function ceqrClick(e) {
       curve: 1.4,
       essential: true,
     });
-  }
+  /*}*/
 
   // On click: toggle visibility of taxlot
   toggleLayer("ceqr_shapes");
+  //toggleLayer("trees");
 
   const HTML = `
     <div class="popup">
@@ -291,7 +298,7 @@ function ceqrClick(e) {
   if (properties.URL != undefined) {
     document.getElementById("info").innerHTML = `
     <h1>${properties.project_name}</h1>
-    <p><a href=${properties.URL} id="link">Link</a></p>
+    <p><a href=${properties.URL}>Link</a></p>
     <p><b>Milestone Name: </b>${properties.milestone_name}</p>
     <p><b>Date: </b>${properties.date}</p>
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
@@ -305,6 +312,12 @@ function ceqrClick(e) {
     <p id="description-heading" style="display:block"><b>Show Description</b></p>
     <p id="description" style="display: none">${properties.project_description}</p>
     `;
+  }
+
+ 
+
+  document.getElementById("description-heading").addEventListener("click", () => showDesc());
+
 
   data.style.display = "block";
   data_details.innerHTML = `<p>this is where the data would go? in a table</p>`;
@@ -312,7 +325,7 @@ function ceqrClick(e) {
   // Show TRAPPA instructions only when the selected project has matching data.
   // Match its CEQR file ID first; use its project name if no file ID is available.
   const projectFile = String(
-    properties.file || properties.filename || properties.file_name || properties.URL || ""
+    properties.CEQR || properties.project_name || properties.URL || ""
   ).match(/\d{2}[A-Z]{3}\d{3}[A-Z]/i)?.[0]?.toUpperCase();
 
   const trappaRecord = trappa_thing.find(row => row.file === projectFile) ||
@@ -341,46 +354,41 @@ function ceqrClick(e) {
       document.getElementById(elementId).textContent = trappaRecord[fieldName] ?? "N/A";
     }
   }
-  };
-
-  data.style.display = "block";
-  data_details.innerHTML = `<p>this is where the data would go? in a table</p>`
-
-
-  document.getElementById("description-heading").addEventListener("click", () => showDesc());
 }
 
 map.on("click", "ceqr", (e) => {
   ceqrClick(e);
-})
+});
 
-//var prev_zoom = map.getZoom();
+var prev_zoom = map.getZoom();
 
-/*map.on("zoom", () => {
+map.on("zoom", () => {
   var current_zoom = map.getZoom();
 
   if ((current_zoom < 11) && (current_zoom < prev_zoom)) {
+    map.setLayoutProperty("trees", "visibility", "none");
+    document.getElementById("trees").checked = false;
 
-    console.log("hello");
+    map.setLayoutProperty("cats", "visibility", "none");
+    document.getElementById("cats").checked = false;
+
+    map.setLayoutProperty("traffic", "visibility", "none");
+    document.getElementById("traffic").checked = false;
+
+    map.setLayoutProperty("ceqr_shapes-1", "visibility", "none");
+    map.setLayoutProperty("ceqr_shapes-2", "visibility", "none");
+    map.setLayoutProperty("ceqr_shapes-3", "visibility", "none");
+
     document.getElementById("ceqr_shapes").checked = false;
-
-    document.getElementById("info").innerHTML = `<h1>CEQR Projects & Air Quality</h1>
-      <p>
-        Click on a dot to view information about the project!
-      </p>
-      <p id="description-heading"></p>
-      <p id="description"></p>`;
-
-    document.getElementById("data").style.display = "none";
   }
-})*/
+})
 
 // TODO:
 // On double click, zoom back out and toggle shapes off
-/*On zoom, display: 
+/*On zoom, display:
 Trees
 Law 84 (color coded??????)
-CATS ---- MERGE WITH PLUTO and put on map as cloropleth? 
+CATS ---- MERGE WITH PLUTO and put on map as cloropleth?
 traffic volume
 project status
 model prediction
